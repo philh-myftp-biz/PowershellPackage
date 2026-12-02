@@ -9,6 +9,12 @@ $CsParams.ReferencedAssemblies.AddRange(
     [string[]] ([AppDomain]::CurrentDomain.GetAssemblies().Location | Where-Object { $_ })
 )
 
+if ((Get-PSRepository -Name "PSGallery").InstallationPolicy -ne "Trusted") {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    Install-PackageProvider -Name NuGet -Force -Scope CurrentUser | Out-Null
+    Set-PSRepository -Name "PSGallery" -InstallationPolicy Trusted
+}
+
 $SrcFiles = Get-ChildItem `
     -Path "$ModuleRoot\src" `
     -File -Recurse
