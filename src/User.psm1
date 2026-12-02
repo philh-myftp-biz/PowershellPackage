@@ -30,3 +30,12 @@ function Get-User (
 
 }
 
+function Get-Quser([String]$Server, [Switch]$Verbose) {
+    if (-not (Get-Module -ListAvailable -Name QuserObject)) {
+        Install-Module -Name QuserObject -Scope CurrentUser -Force -Confirm:$false
+    }
+    Import-Module QuserObject -Function Get-Quser
+    
+    return (QuserObject\Get-Quser -Server $Server -Verbose:$Verbose)
+}
+
