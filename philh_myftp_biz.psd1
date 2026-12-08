@@ -15,7 +15,7 @@ Author = 'Phil H'
 CompanyName = 'Unknown'
 
 # Copyright statement for this module
-Copyright = '(c) 2026 YourName. All rights reserved.'
+Copyright = '(c) 2026 Phil Hunt'
 
 # Description of the functionality provided by this module
 Description = 'A description of your module'

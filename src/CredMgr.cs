@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Phil Hunt
+
 using System;
 using System.Runtime.InteropServices;
 using System.Text;

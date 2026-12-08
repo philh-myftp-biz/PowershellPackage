@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Phil Hunt
 
 $ModuleRoot = Split-Path -Path $MyInvocation.MyCommand.Definition -Parent
 
